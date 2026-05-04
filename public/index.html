@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Appointment Optimizer - AI-Powered Healthcare Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-hospital-alt"></i>
+                <span>MediOptimize AI</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#doctors" class="nav-link">Doctors</a>
+                <a href="#appointments" class="nav-link">Appointments</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-auth">
+                <button class="btn btn-outline" onclick="showLoginModal()">Login</button>
+                <button class="btn btn-primary" onclick="showRegisterModal()">Register</button>
+            </div>
+            <div class="nav-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    AI-Powered Hospital Appointment
+                    <span class="gradient-text">Optimization</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Revolutionizing healthcare scheduling with intelligent algorithms,
+                    real-time queue management, and seamless patient experience.
+                </p>
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <i class="fas fa-brain"></i>
+                        <span>Smart AI Scheduling</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Real-time Queue</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Mobile Notifications</span>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-large" onclick="showBookingModal()">
+                        <i class="fas fa-calendar-plus"></i>
+                        Book Appointment
+                    </button>
+                    <button class="btn btn-outline btn-large" onclick="scrollToFeatures()">
+                        <i class="fas fa-play"></i>
+                        Learn More
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="dashboard-preview">
+                    <div class="dashboard-header">
+                        <div class="dashboard-title">AI Optimization Dashboard</div>
+                        <div class="dashboard-status">
+                            <span class="status-dot active"></span>
+                            Live Queue Management
+                        </div>
+                    </div>
+                    <div class="dashboard-content">
+                        <div class="metric-card">
+                            <div class="metric-value">87%</div>
+                            <div class="metric-label">Optimization Rate</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">12 min</div>
+                            <div class="metric-label">Avg Wait Time</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">94%</div>
+                            <div class="metric-label">Patient Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Revolutionary Features</h2>
+                <p>Experience the future of healthcare appointment management</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- AI Optimization -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI-Powered Scheduling</h3>
+                    <p>Our advanced algorithms analyze doctor workload, patient urgency, and historical patterns to
+                        recommend optimal appointment slots.</p>
+                    <div class="feature-details">
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Priority-based scheduling</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Workload optimization</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Pattern recognition</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-time Queue -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Live Queue Management</h3>
+                    <p>Real-time queue tracking with estimated waiting times, token system, and instant notifications
+                        for patients and staff.</p>
+                    <div class="feature-details">
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Live queue updates</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Wait time estimation</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Token management</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smart Notifications -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Smart Notifications</h3>
+                    <p>Automated SMS and email reminders, appointment confirmations, and real-time updates to keep
+                        everyone informed.</p>
+                    <div class="feature-details">
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Automated reminders</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Multi-channel alerts</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Custom scheduling</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctor Management -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Doctor Availability Engine</h3>
+                    <p>Comprehensive schedule management with leave handling, emergency overrides, and overbooking
+                        rules.</p>
+                    <div class="feature-details">
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Schedule optimization</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Emergency handling</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Leave management</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Advanced Analytics</h3>
+                    <p>Comprehensive reporting and analytics to track performance, optimize operations, and improve
+                        patient satisfaction.</p>
+                    <div class="feature-details">
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Performance metrics</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Optimization insights</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Custom reports</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Multi-Role Access -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3>Multi-Role Dashboard</h3>
+                    <p>Tailored interfaces for administrators, doctors, and patients with role-based access control and
+                        permissions.</p>
+                    <div class="feature-details">
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Role-based access</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Custom dashboards</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-check"></i>
+                            <span>Secure authentication</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Optimization Showcase -->
+    <section class="ai-showcase">
+        <div class="container">
+            <div class="showcase-content">
+                <div class="showcase-text">
+                    <h2>AI Optimization in Action</h2>
+                    <p>Our intelligent system doesn't just schedule appointments - it optimizes them for maximum
+                        efficiency and patient satisfaction.</p>
+
+                    <div class="optimization-process">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Data Analysis</h4>
+                                <p>Analyzes doctor workload, patient urgency, and historical patterns</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Smart Scoring</h4>
+                                <p>Calculates priority scores using: urgency + waiting_time + doctor_load_factor</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Optimal Scheduling</h4>
+                                <p>Recommends best time slots and optimizes queue order automatically</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showcase-visual">
+                    <div class="algorithm-demo">
+                        <div class="demo-header">
+                            <h4>Priority Calculation Algorithm</h4>
+                        </div>
+                        <div class="demo-content">
+                            <div class="algorithm-step">
+                                <span class="variable">Emergency Priority:</span>
+                                <span class="value">100 points</span>
+                            </div>
+                            <div class="algorithm-step">
+                                <span class="variable">Waiting Time:</span>
+                                <span class="value">+2 points/min</span>
+                            </div>
+                            <div class="algorithm-step">
+                                <span class="variable">Doctor Load:</span>
+                                <span class="value">-workload%</span>
+                            </div>
+                            <div class="algorithm-result">
+                                <span class="variable">Final Score:</span>
+                                <span class="value highlight">187 points</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section id="doctors" class="doctors">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Expert Doctors</h2>
+                <p>Meet our qualified healthcare professionals</p>
+            </div>
+
+            <div class="doctors-filters">
+                <button class="filter-btn active" data-filter="all">All Departments</button>
+                <button class="filter-btn" data-filter="cardiology">Cardiology</button>
+                <button class="filter-btn" data-filter="neurology">Neurology</button>
+                <button class="filter-btn" data-filter="orthopedics">Orthopedics</button>
+                <button class="filter-btn" data-filter="pediatrics">Pediatrics</button>
+            </div>
+
+            <div class="doctors-grid" id="doctorsGrid">
+                <!-- Doctors will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login to Your Account</h3>
+                <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="remember">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </button>
+            </form>
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="#" onclick="switchToRegister()">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Account</h3>
+                <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            </div>
+            <form id="registerForm" class="auth-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerRole">Role</label>
+                        <select id="registerRole" name="role" required onchange="toggleRoleFields()">
+                            <option value="">Select Role</option>
+                            <option value="patient">Patient</option>
+                            <option value="doctor">Doctor</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="registerEmail">Email Address</label>
+                        <input type="email" id="registerEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone">Phone Number</label>
+                        <input type="tel" id="registerPhone" name="phone" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" name="password" required>
+                </div>
+
+                <!-- Patient-specific fields -->
+                <div id="patientFields" class="role-fields" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dateOfBirth">Date of Birth</label>
+                            <input type="date" id="dateOfBirth" name="dateOfBirth">
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender">
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" name="address" rows="2"></textarea>
+                    </div>
+                </div>
+
+                <!-- Doctor-specific fields -->
+                <div id="doctorFields" class="role-fields" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="specialization">Specialization</label>
+                            <input type="text" id="specialization" name="specialization">
+                        </div>
+                        <div class="form-group">
+                            <label for="licenseNumber">License Number</label>
+                            <input type="text" id="licenseNumber" name="licenseNumber">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="experience">Experience (years)</label>
+                            <input type="number" id="experience" name="experience" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="consultationFee">Consultation Fee ($)</label>
+                            <input type="number" id="consultationFee" name="consultationFee" min="0">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-user-plus"></i>
+                    Create Account
+                </button>
+            </form>
+            <div class="auth-footer">
+                <p>Already have an account? <a href="#" onclick="switchToLogin()">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Book New Appointment</h3>
+                <span class="close" onclick="closeModal('bookingModal')">&times;</span>
+            </div>
+            <div class="booking-steps">
+                <div class="step active" data-step="1">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Select Doctor</span>
+                </div>
+                <div class="step" data-step="2">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Choose Date & Time</span>
+                </div>
+                <div class="step" data-step="3">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Appointment Details</span>
+                </div>
+                <div class="step" data-step="4">
+                    <span class="step-number">4</span>
+                    <span class="step-title">Confirmation</span>
+                </div>
+            </div>
+
+            <div class="booking-content">
+                <!-- Step 1: Select Doctor -->
+                <div class="booking-step" id="step1" style="display: block;">
+                    <h4>Select a Doctor</h4>
+                    <div class="doctor-search">
+                        <input type="text" placeholder="Search doctors by name or specialization..." id="doctorSearch">
+                        <div class="search-filters">
+                            <select id="departmentFilter">
+                                <option value="">All Departments</option>
+                            </select>
+                            <select id="specializationFilter">
+                                <option value="">All Specializations</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="doctors-list" id="doctorsList">
+                        <!-- Doctors will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Step 2: Choose Date & Time -->
+                <div class="booking-step" id="step2" style="display: none;">
+                    <h4>Choose Date & Time</h4>
+                    <div class="datetime-selection">
+                        <div class="date-picker">
+                            <h5>Select Date</h5>
+                            <input type="date" id="appointmentDate">
+                        </div>
+                        <div class="ai-recommendations">
+                            <h5>AI Recommended Slots</h5>
+                            <div class="recommendations-list" id="recommendationsList">
+                                <!-- AI recommendations will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="available-slots">
+                            <h5>Available Time Slots</h5>
+                            <div class="slots-grid" id="slotsGrid">
+                                <!-- Available slots will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Appointment Details -->
+                <div class="booking-step" id="step3" style="display: none;">
+                    <h4>Appointment Details</h4>
+                    <form id="appointmentForm">
+                        <div class="form-group">
+                            <label for="appointmentType">Appointment Type</label>
+                            <select id="appointmentType" name="type" required>
+                                <option value="">Select Type</option>
+                                <option value="consultation">Consultation</option>
+                                <option value="follow-up">Follow-up</option>
+                                <option value="routine">Routine Check-up</option>
+                                <option value="emergency">Emergency</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="priority">Priority Level</label>
+                            <select id="priority" name="priority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                                <option value="emergency">Emergency</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reason">Reason for Visit</label>
+                            <textarea id="reason" name="reason" rows="3"
+                                placeholder="Please describe your symptoms or reason for the appointment..."
+                                required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="symptoms">Symptoms (Optional)</label>
+                            <input type="text" id="symptoms" name="symptoms"
+                                placeholder="e.g., fever, headache, chest pain">
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 4: Confirmation -->
+                <div class="booking-step" id="step4" style="display: none;">
+                    <h4>Confirm Your Appointment</h4>
+                    <div class="appointment-summary" id="appointmentSummary">
+                        <!-- Appointment summary will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-actions">
+                <button class="btn btn-outline" id="prevBtn" onclick="previousStep()"
+                    style="display: none;">Previous</button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">Next</button>
+                <button class="btn btn-success" id="confirmBtn" onclick="confirmAppointment()"
+                    style="display: none;">Confirm Appointment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-hospital-alt"></i>
+                        <span>MediOptimize AI</span>
+                    </div>
+                    <p>Revolutionizing healthcare with AI-powered appointment optimization and intelligent queue
+                        management.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#doctors">Doctors</a></li>
+                        <li><a href="#appointments">Appointments</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@medioptimize.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Healthcare Ave, Medical City</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MediOptimize AI. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
